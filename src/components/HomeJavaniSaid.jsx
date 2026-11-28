@@ -1,10 +1,10 @@
 import React from 'react'
-import Bottom from './javaniHomeMainFooter.jsx'
+import Top from './javaniHomeHeaderMain.jsx'
 
 const HomeJavaniSaid = () => {
   return (
     <div>
-        <Bottom />
+        <Top />
     </div>
   )
 }

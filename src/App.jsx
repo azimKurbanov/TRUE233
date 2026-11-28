@@ -1,81 +1,111 @@
 
-import { Outlet } from "react-router-dom";
+import React, { useState } from "react";
+import { Outlet, NavLink } from "react-router-dom";
+import { FaBars, FaTimes, FaGlobe } from "react-icons/fa";
 
-function App() {
+import logo from "./assets/image-5.png";
+
+export default function App() {
+  const [open, setOpen] = useState(false);
+
+  const links = [
+    ["ГЛАВНАЯ", "/"],
+    ["ПРОДУКЦИЯ", "/products"],
+    ["ИНФОРМАЦИЯ", "/about"],
+    ["СЕРВИС", "/service"],
+    ["КОНТАКТЫ", "/contacts"],
+  ];
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-50 w-full bg-white">
 
-      {/* Page Content */}
-      <main className="flex-1">
-        <Outlet />
-      </main>
+        {/* LOGO AND BUTTONS */}
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-3">
 
-      {/* Footer */}
-      <footer className="w-full bg-[#08A9D6] text-white px-8 md:px-14 py-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <NavLink to="/" onClick={() => setOpen(false)}>
+            <img
+              src={logo}
+              alt="TRUE Fitness"
+              className="h-11 w-auto object-contain"
+            />
+          </NavLink>
 
-          {/* Catalog */}
-          <div>
-            <h3 className="font-bold text-sm mb-4">
-              КАТАЛОГ ТОВАРОВ
-            </h3>
+          <div className="hidden items-center gap-5 md:flex">
+            <button className="flex items-center gap-2 text-xs font-bold text-gray-600">
+              <FaGlobe className="text-sky-500" />
+              RU
+            </button>
 
-            <ul className="space-y-2 text-[10px] text-white/75">
-              <li>КАРДИО ТРЕНАЖЕРЫ</li>
-              <li>COMPOSITE STRENGTH</li>
-              <li>TRUE STRETCH</li>
-              <li>САЙКЛИНГ</li>
-              <li>ГРУППОВЫЕ ТРЕНИРОВКИ</li>
-              <li>СИЛОВЫЕ ТРЕНАЖЕРЫ</li>
-              <li>КОНСОЛИ</li>
-            </ul>
-
-            <p className="text-[10px] font-bold mt-3">
-              © TRUE FITNESS
-            </p>
+            <button className="bg-sky-500 px-6 py-3 text-xs font-bold text-white transition hover:bg-sky-600">
+              СВЯЗАТЬСЯ С НАМИ
+            </button>
           </div>
 
-          {/* Information */}
-          <div>
-            <h3 className="font-bold text-sm mb-4">
-              ИНФОРМАЦИЯ
-            </h3>
-
-            <ul className="space-y-2 text-[10px] text-white/75">
-              <li>О БРЕНДЕ</li>
-              <li>ПРЕИМУЩЕСТВА</li>
-              <li>ОТКРЫТЬ КЛУБ</li>
-              <li>ПРОДУКЦИИ</li>
-              <li>КОНТАКТЫ</li>
-            </ul>
-          </div>
-
-          {/* Contacts */}
-          <div>
-            <h3 className="font-bold text-sm mb-4">
-              КОНТАКТЫ
-            </h3>
-
-            <ul className="space-y-2 text-[10px] text-white/75">
-              <li>ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ</li>
-              <li>КОНТАКТЫ</li>
-            </ul>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <h3 className="font-bold text-sm leading-tight">
-              ПОДПИСАТЬСЯ НА НОВОСТИ
-              <br />
-              И АКЦИИ
-            </h3>
-          </div>
-
+          {/* MOBILE BUTTON */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="text-2xl text-gray-700 md:hidden"
+            aria-label="Открыть меню"
+          >
+            {open ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
-      </footer>
 
-    </div>
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden justify-center border-y border-gray-200 md:flex">
+          {links.map(([name, path]) => (
+            <NavLink
+              key={path}
+              to={path}
+              end={path === "/"}
+              className={({ isActive }) =>
+                `border-b-2 px-7 py-3 text-[11px] font-bold tracking-wide transition ${
+                  isActive
+                    ? "border-sky-500 text-sky-500"
+                    : "border-transparent text-gray-700 hover:text-sky-500"
+                }`
+              }
+            >
+              {name}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* MOBILE NAVIGATION */}
+        {open && (
+          <nav className="border-t border-gray-200 bg-white shadow-lg md:hidden">
+            {links.map(([name, path]) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path === "/"}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `block border-b border-gray-100 px-6 py-4 text-sm font-bold transition ${
+                    isActive
+                      ? "text-sky-500"
+                      : "text-gray-700 hover:text-sky-500"
+                  }`
+                }
+              >
+                {name}
+              </NavLink>
+            ))}
+
+            <div className="p-5">
+              <button className="w-full bg-sky-500 py-3 text-sm font-bold text-white">
+                СВЯЗАТЬСЯ С НАМИ
+              </button>
+            </div>
+          </nav>
+        )}
+
+      </header>
+
+      {/* PAGE CONTENT */}
+      <Outlet />
+    </>
   );
 }
-
-export default App;

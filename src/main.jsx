@@ -1,32 +1,24 @@
 
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import {
-  createBrowserRouter,
-  RouterProvider,
-} from 'react-router-dom'
+import App from "./App";
+import Top from "./components/javaniHomeHeaderMain";
+import "./index.css";
 
-import './index.css'
-
-import App from './App.jsx'
-import HomeJavaniSaid from './components/HomeJavaniSaid.jsx'
-
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <App />,
-    children: [
-      {
-        index: true,
-        element: <HomeJavaniSaid />,
-      },
-    ],
-  },
-])
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-)
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<App />}>
+          <Route index element={<Top />} />
+          <Route path="products" element={null} />
+          <Route path="about" element={null} />
+          <Route path="service" element={null} />
+          <Route path="contacts" element={null} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </React.StrictMode>
+);
